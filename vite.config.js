@@ -9,4 +9,5 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react(), tailwindcss()],
+  base: '/2500016082_delvia_tugasP7-tekweb/',
 })
