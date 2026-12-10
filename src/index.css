@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+
+/* Design token: dipakai lewat class Tailwind (bg-brand, font-display, dst.) */
+@theme {
+  --font-sans: "Geist", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Josefin Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-special: "Instrument Serif", Georgia, serif;
+
+  --color-ink: #001d3f;
+  --color-paper: #ffffff;
+  --color-line: #0654e8;
+  --color-brand: #0a6ed3;
+  --color-brand-dark: #001d3f;
+  --color-midnight: #000919;
+  --color-ocean: #0654e8;
+  --color-pearl: #ffffff;
+  --color-noir: #000919;
+  --color-moss: #04356a;
+  --color-barn-red: #0a6ed3;
+  --color-ginger: #0654e8;
+  --color-butter: #0a6ed3;
+  --color-egg: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .kartu {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+  .project-card-background {
+    background:
+      radial-gradient(
+        ellipse 80% 110% at 78% 78%,
+        rgb(4 53 106 / 0.16) 0%,
+        rgb(4 53 106 / 0.08) 46%,
+        transparent 72%
+      ),
+      linear-gradient(135deg, #f8fbff 0%, #edf4fc 100%);
+  }
+
+  /* Kartu yang bisa disentuh: naik sedikit saat hover */
+  .kartu-interaktif {
+    @apply rounded-2xl border border-line bg-white transition duration-200 ease-out hover:-translate-y-1 hover:border-brand hover:shadow-lg hover:shadow-ink/10;
+  }
+
+  .label {
+    @apply text-sm font-semibold text-brand;
+  }
+
+  /* Latar grid tipis di hero */
+  .latar-grid {
+    background-image:
+      linear-gradient(to right, rgb(10 110 211 / 0.24) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 110 211 / 0.24) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+  }
+
+  .header-palette {
+    background:
+      radial-gradient(ellipse at 12% 48%, rgb(6 84 232 / 0.34), transparent 58%),
+      linear-gradient(135deg, #001d3f 0%, #04356a 48%, #0654e8 100%);
+    color: #ffffff;
+  }
+
+  .header-pointer {
+    background:
+      radial-gradient(
+        320px circle at var(--pointer-x, 50%) var(--pointer-y, 25%),
+        rgb(10 110 211 / 0.38),
+        transparent 75%
+      ),
+      radial-gradient(640px circle at 88% 8%, rgb(6 84 232 / 0.2), transparent 70%);
+  }
+
+  .foto-outline {
+    filter:
+      drop-shadow(0 0 2px rgb(10 110 211 / 0.95))
+      drop-shadow(0 0 8px rgb(6 84 232 / 0.65))
+      drop-shadow(0 18px 24px rgb(0 0 0 / 0.24));
+  }
+}
+
+/* Animasi masuk hanya untuk pengguna yang tidak memilih "kurangi gerakan" */
+@media (prefers-reduced-motion: no-preference) {
+  .muncul {
+    animation: muncul 0.5s ease-out backwards;
+    animation-delay: var(--jeda, 0ms);
+  }
+
+  .isi-bar {
+    transform-origin: left;
+    animation: isi-bar 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--jeda, 0ms);
+  }
+
+  .denyut {
+    animation: denyut 2s ease-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kartu-interaktif {
+    @apply transition-none hover:translate-y-0;
+  }
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes isi-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes denyut {
+  0% {
+    box-shadow: 0 0 0 0 rgb(6 84 232 / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgb(6 84 232 / 0);
+  }
+}
+
+/* Halaman di belakang pop-up tidak ikut tergulir */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Pop-up muncul dengan fade + sedikit membesar */
+@media (prefers-reduced-motion: no-preference) {
+  .popup[open] {
+    animation: popup-masuk 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .popup[open]::backdrop {
+    animation: popup-latar 0.25s ease-out;
+  }
+}
+
+@keyframes popup-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes popup-latar {
+  from {
+    opacity: 0;
+  }
+}
